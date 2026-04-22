@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Stitch & Grace</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Georgia',serif;background:#faf9f7;color:#2c2c2a}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 5%;background:#faf9f7;border-bottom:0.5px solid #e0ddd8;position:sticky;top:0;z-index:100}
+  .logo{font-size:1.4rem;letter-spacing:2px;font-weight:400;color:#2c2c2a}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{text-decoration:none;font-family:'Arial',sans-serif;font-size:0.85rem;letter-spacing:1px;color:#888780;text-transform:uppercase;transition:color 0.2s}
+  .nav-links a:hover{color:#2c2c2a}
+  .btn{display:inline-block;padding:0.75rem 2rem;border:1px solid #2c2c2a;background:transparent;font-family:'Arial',sans-serif;font-size:0.82rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;text-decoration:none;color:#2c2c2a;transition:all 0.2s}
+  .btn:hover{background:#2c2c2a;color:#faf9f7}
+  .btn-dark{background:#2c2c2a;color:#faf9f7}
+  .btn-dark:hover{background:transparent;color:#2c2c2a}
+  section{padding:5rem 5%}
+  /* Hero */
+  .hero{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;min-height:85vh;padding-top:0}
+  .hero-text h1{font-size:3.2rem;font-weight:400;line-height:1.2;margin-bottom:1rem;letter-spacing:1px}
+  .hero-text p{font-family:'Arial',sans-serif;color:#888780;font-size:1rem;line-height:1.8;margin-bottom:2rem;max-width:400px}
+  .hero-img{background:#f0ebe3;border-radius:2px;height:520px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .hero-visual{font-size:6rem;opacity:0.4}
+  /* Products */
+  .section-header{text-align:center;margin-bottom:3.5rem}
+  .section-header h2{font-size:2rem;font-weight:400;letter-spacing:1px;margin-bottom:0.75rem}
+  .section-header p{font-family:'Arial',sans-serif;color:#888780;font-size:0.95rem}
+  .products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+  .product-card{background:#fff;cursor:pointer;transition:transform 0.2s}
+  .product-card:hover{transform:translateY(-4px)}
+  .product-img{background:#f5f0e8;height:260px;display:flex;align-items:center;justify-content:center;font-size:4rem;margin-bottom:1rem}
+  .product-info{padding:0 0.25rem}
+  .product-info h3{font-size:1rem;font-weight:400;letter-spacing:0.5px;margin-bottom:0.3rem}
+  .product-info .price{font-family:'Arial',sans-serif;font-size:0.9rem;color:#888780}
+  .product-tag{display:inline-block;font-family:'Arial',sans-serif;font-size:0.7rem;letter-spacing:1px;text-transform:uppercase;background:#f0ebe3;padding:3px 8px;margin-bottom:0.5rem;color:#5f5e5a}
+  /* About */
+  .about{background:#f5f0e8;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+  .about-img{background:#e8e0d4;height:400px;display:flex;align-items:center;justify-content:center;font-size:5rem;border-radius:2px;opacity:0.7}
+  .about-text h2{font-size:2rem;font-weight:400;letter-spacing:1px;margin-bottom:1.5rem}
+  .about-text p{font-family:'Arial',sans-serif;color:#5f5e5a;font-size:0.95rem;line-height:1.9;margin-bottom:1rem}
+  /* Custom Order */
+  .order-form{max-width:640px;margin:0 auto}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem}
+  .form-group{display:flex;flex-direction:column;gap:0.4rem}
+  .form-group label{font-family:'Arial',sans-serif;font-size:0.8rem;letter-spacing:1px;text-transform:uppercase;color:#888780}
+  .form-group input,.form-group select,.form-group textarea{border:none;border-bottom:1px solid #d3d1c7;background:transparent;padding:0.6rem 0;font-size:0.95rem;font-family:'Georgia',serif;color:#2c2c2a;outline:none;transition:border-color 0.2s}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:#2c2c2a}
+  .form-group textarea{resize:none;min-height:100px}
+  .form-group select{cursor:pointer;appearance:none;-webkit-appearance:none}
+  .form-submit{text-align:center;margin-top:2.5rem}
+  /* Reviews */
+  .reviews{background:#fff}
+  .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+  .review-card{padding:1.75rem;border:0.5px solid #e0ddd8;background:#faf9f7}
+  .stars{color:#c8a96e;font-size:0.9rem;letter-spacing:2px;margin-bottom:1rem}
+  .review-text{font-family:'Arial',sans-serif;font-size:0.9rem;line-height:1.8;color:#5f5e5a;margin-bottom:1.25rem;font-style:italic}
+  .reviewer{font-family:'Arial',sans-serif;font-size:0.8rem;letter-spacing:1px;text-transform:uppercase;color:#888780}
+  /* Footer */
+  footer{background:#2c2c2a;color:#b4b2a9;padding:3rem 5%;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3rem}
+  footer h4{font-family:'Arial',sans-serif;font-size:0.8rem;letter-spacing:1.5px;text-transform:uppercase;color:#faf9f7;margin-bottom:1rem}
+  footer p,footer a{font-family:'Arial',sans-serif;font-size:0.85rem;line-height:2;color:#b4b2a9;text-decoration:none}
+  footer a:hover{color:#faf9f7}
+  .footer-bottom{background:#2c2c2a;text-align:center;padding:1rem 5%;border-top:0.5px solid #444441}
+  .footer-bottom p{font-family:'Arial',sans-serif;font-size:0.75rem;color:#888780}
+  .divider{width:40px;height:1px;background:#d3d1c7;margin:1rem auto}
+  .success-msg{display:none;text-align:center;padding:1.5rem;background:#f0f7e8;font-family:'Arial',sans-serif;font-size:0.9rem;color:#3b6d11;margin-top:1rem}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">The Minimals</div>
+  <ul class="nav-links">
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#custom">Custom Order</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul>
+  <a href="#custom" class="btn">Order Custom</a>
+</nav>
+
+<section class="hero" style="padding:0 5%;padding-top:3rem">
+  <div class="hero-text">
+    <p style="font-family:Arial,sans-serif;font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;color:#c8a96e;margin-bottom:1rem">Handcrafted with love</p>
+    <h1>Crochet made<br>beautifully yours</h1>
+    <p>Each piece is thoughtfully made by hand — from cozy home décor to wearable art. Timeless, unique, and crafted just for you.</p>
+    <div style="display:flex;gap:1rem">
+      <a href="#shop" class="btn btn-dark">Shop Collection</a>
+      <a href="#custom" class="btn">Custom Order</a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <div style="text-align:center;opacity:0.5">
+      <div style="font-size:7rem">🧶</div>
+      <div style="font-family:Arial,sans-serif;font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;color:#888780;margin-top:0.5rem">Your photo here</div>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="section-header">
+    <h2>The Collection</h2>
+    <div class="divider"></div>
+    <p>Explore handmade pieces crafted with premium yarn and care</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img">🌸</div>
+      <div class="product-tag">Bestseller</div>
+      <div class="product-info">
+        <h3>Floral Granny Tote</h3>
+        <p class="price">PKR 2,800</p>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🤍</div>
+      <div class="product-tag">New</div>
+      <div class="product-info">
+        <h3>Chunky Throw Blanket</h3>
+        <p class="price">PKR 5,500</p>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🌿</div>
+      <div class="product-tag">Popular</div>
+      <div class="product-info">
+        <h3>Boho Wall Hanging</h3>
+        <p class="price">PKR 3,200</p>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🧸</div>
+      <div class="product-tag">Gift Idea</div>
+      <div class="product-info">
+        <h3>Amigurumi Bear</h3>
+        <p class="price">PKR 1,800</p>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🌙</div>
+      <div class="product-tag">Cozy</div>
+      <div class="product-info">
+        <h3>Moon Bookmark Set</h3>
+        <p class="price">PKR 950</p>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🌺</div>
+      <div class="product-tag">Summer</div>
+      <div class="product-info">
+        <h3>Crochet Sun Hat</h3>
+        <p class="price">PKR 2,200</p>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:3rem">
+    <a href="#" class="btn">View All Products</a>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="about-img">🧶</div>
+  <div class="about-text">
+    <p style="font-family:Arial,sans-serif;font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;color:#c8a96e;margin-bottom:0.75rem">The maker</p>
+    <h2>Hello, I'm Aisha</h2>
+    <div class="divider" style="margin:1rem 0"></div>
+    <p>I started crocheting five years ago as a quiet afternoon hobby — and it slowly became my deepest passion. Every loop, every stitch tells a story of patience and creativity.</p>
+    <p>Based in Karachi, I create pieces that blend modern minimal aesthetics with the warmth of handmade craft. Each item is made to order, with love and intention.</p>
+    <p>Whether you're looking for a unique gift or a custom piece for your home, I'd love to create something special just for you.</p>
+    <div style="margin-top:2rem">
+      <a href="#custom" class="btn">Work with me</a>
+    </div>
+  </div>
+</section>
+
+<section id="custom">
+  <div class="section-header">
+    <h2>Custom Order</h2>
+    <div class="divider"></div>
+    <p>Tell me what you have in mind — I'll bring it to life</p>
+  </div>
+  <div class="order-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="name" placeholder="Sara Ahmed"/>
+      </div>
+      <div class="form-group">
+        <label>Phone / WhatsApp</label>
+        <input type="text" id="phone" placeholder="+92 300 0000000"/>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="you@email.com"/>
+      </div>
+      <div class="form-group">
+        <label>Item Type</label>
+        <select id="item">
+          <option value="">Select...</option>
+          <option>Bag / Tote</option>
+          <option>Blanket / Throw</option>
+          <option>Wall Hanging</option>
+          <option>Amigurumi / Toy</option>
+          <option>Wearable (Hat, Scarf)</option>
+          <option>Home Decor</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom:1.5rem">
+      <label>Color Preferences</label>
+      <input type="text" id="colors" placeholder="e.g. Cream, sage green, dusty pink"/>
+    </div>
+    <div class="form-group">
+      <label>Order Details</label>
+      <textarea id="details" placeholder="Describe your vision — size, occasion, any special requests..."></textarea>
+    </div>
+    <div class="form-submit">
+      <button class="btn btn-dark" onclick="submitOrder()" style="padding:0.85rem 3rem;font-size:0.85rem">Send Request</button>
+    </div>
+    <div class="success-msg" id="successMsg">
+      Thank you! Your custom order request has been received. I'll get back to you within 24 hours via WhatsApp or email.
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="reviews">
+  <div class="section-header">
+    <h2>What Customers Say</h2>
+    <div class="divider"></div>
+    <p>Kind words from people who carry a piece of The Minimals</p>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"The tote bag I ordered was absolutely stunning. The quality is exceptional and Aisha was so lovely to work with. Will definitely be ordering again!"</p>
+      <p class="reviewer">— Mariam K., Karachi</p>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"I ordered a custom baby blanket as a gift and it arrived so beautifully wrapped. The recipient was in tears. Truly a labour of love."</p>
+      <p class="reviewer">— Fatima R., Lahore</p>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"The boho wall hanging transformed my living room. Everyone who visits asks where it's from. So happy I found this shop!"</p>
+      <p class="reviewer">— Zara N., Islamabad</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <h4>The Minimals</h4>
+    <p>Handcrafted crochet pieces made with love in Karachi, Pakistan.</p>
+  </div>
+  <div>
+    <h4>Quick Links</h4>
+    <a href="#shop" style="display:block">Shop</a>
+    <a href="#about" style="display:block">About</a>
+    <a href="#custom" style="display:block">Custom Order</a>
+    <a href="#reviews" style="display:block">Reviews</a>
+  </div>
+  <div>
+    <h4>Connect</h4>
+    <a href="#" style="display:block">Instagram</a>
+    <a href="#" style="display:block">WhatsApp</a>
+    <a href="#" style="display:block">Facebook</a>
+    <p style="margin-top:0.5rem">stitchandgrace@email.com</p>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>&copy; 2026 The Minimals. All rights reserved.</p>
+</div>
+
+<script>
+function submitOrder(){
+  const n=document.getElementById('name').value;
+  const p=document.getElementById('phone').value;
+  const e=document.getElementById('email').value;
+  const d=document.getElementById('details').value;
+  if(!n||!p||!d){alert('Please fill in your name, phone, and order details.');return;}
+  document.getElementById('successMsg').style.display='block';
+  document.getElementById('name').value='';
+  document.getElementById('phone').value='';
+  document.getElementById('email').value='';
+  document.getElementById('item').value='';
+  document.getElementById('colors').value='';
+  document.getElementById('details').value='';
+  setTimeout(()=>{document.getElementById('successMsg').style.display='none';},5000);
+}
+</script>
+</body>
+</html>
